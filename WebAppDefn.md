@@ -64,7 +64,7 @@ An application may also include a longer description field which tools can also 
   * `public`
 
 The `public` type value means that the application is always available on a publicly accessible URL. This URL must be given in the `url` field.
-The `docker` type value means that the application can be run using a publicly available docker image. The image name must be specific in the `image` field. The registry to be used may be specified in the `registry` field, if it is not specified then `https://hub.docker.com/` will be used. The `port` field should be used to specify the port the application is listening on, but may be defaulted to `80`. The `path` field may be used if the application does not use the default path of `/`. 
+The `docker` type value means that the application can be run using a publicly available docker image. The image name must be specified in the `image` field. The registry to be used may be specified in the `registry` field, if it is not specified then `https://hub.docker.com/` will be used. The `port` field should be used to specify the port the application is listening on, but may be defaulted to `80`. The `path` field may be used if the application does not use the default path of `/`. 
 
 ## Plan
 ### Phase 1 - minimal PoC
@@ -82,9 +82,10 @@ The `docker` type value means that the application can be run using a publicly a
 * Add support for API definitions such as SOAP and OpenAPI
 
 Future phases could allow applications to add more information which help security tools understand how they work, for example:
-Details of any anti-CSRF tokens are used
-How sessions are handling
-Authentication details
+
+* Details of any anti-CSRF tokens are used
+* How sessions are handling
+* Authentication details
 
 While this sort of information would be extremely useful to security tools it is proposed that support for them is put off until the format has gained traction and has been adopted by a significant number of open source projects.
 Security information, especially authentication details, can be extremely complex and even just exposing this configuration could reduce adoption.
